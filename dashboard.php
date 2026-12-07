@@ -9,19 +9,19 @@ $menusByRole = [
     'mahasiswa' => [
         ['label' => 'Direktori Komunitas', 'desc' => 'Jelajahi dan cari komunitas (ORMAWA, UKM, Networking).', 'href' => 'komunitas.php'],
         ['label' => 'Komunitas Saya', 'desc' => 'Lihat status keanggotaan komunitas yang diikuti.', 'href' => 'komunitas_saya.php'],
-        ['label' => 'Kegiatan & Pengumuman', 'desc' => 'Lihat jadwal kegiatan dan pengumuman terbaru.', 'href' => '#'],
+        ['label' => 'Kegiatan & Pengumuman', 'desc' => 'Lihat jadwal kegiatan dan pengumuman terbaru.', 'href' => 'kegiatan_pengumuman.php'],
         ['label' => 'Profil Saya', 'desc' => 'Lihat dan perbarui data profil pribadi.', 'href' => 'profil.php'],
     ],
     'pengurus' => [
         ['label' => 'Kelola Anggota Komunitas', 'desc' => 'Terima atau tolak pendaftar serta atur jabatan anggota.', 'href' => 'kelola_komunitas.php'],
-        ['label' => 'Kelola Kegiatan (CRUD)', 'desc' => 'Tambah, ubah, dan hapus agenda kegiatan komunitas.', 'href' => '#'],
-        ['label' => 'Kelola Pengumuman (CRUD)', 'desc' => 'Buat dan kelola pengumuman untuk anggota.', 'href' => '#'],
+        ['label' => 'Kelola Kegiatan (CRUD)', 'desc' => 'Tambah, ubah, dan hapus agenda kegiatan komunitas.', 'href' => 'kelola_kegiatan.php'],
+        ['label' => 'Kelola Pengumuman (CRUD)', 'desc' => 'Buat dan kelola pengumuman untuk anggota.', 'href' => 'kelola_kegiatan.php'],
         ['label' => 'Profil Saya', 'desc' => 'Lihat dan perbarui data profil pribadi.', 'href' => 'profil.php'],
     ],
     'admin' => [
-        ['label' => 'Manajemen Pengguna & Role', 'desc' => 'Kelola akun mahasiswa, pengurus, dan admin.', 'href' => '#'],
+        ['label' => 'Direktori Komunitas', 'desc' => 'Lihat seluruh komunitas beserta kegiatan dan pengumuman.', 'href' => 'komunitas.php'],
         ['label' => 'Manajemen Komunitas', 'desc' => 'Kelola daftar komunitas (ORMAWA, UKM, Networking).', 'href' => 'kelola_komunitas.php'],
-        ['label' => 'Kelola Kegiatan & Pengumuman', 'desc' => 'Pantau dan kelola seluruh kegiatan serta pengumuman.', 'href' => '#'],
+        ['label' => 'Kelola Kegiatan & Pengumuman', 'desc' => 'Pantau dan kelola seluruh kegiatan serta pengumuman.', 'href' => 'kelola_kegiatan.php'],
         ['label' => 'Profil Saya', 'desc' => 'Lihat dan perbarui data profil pribadi.', 'href' => 'profil.php'],
     ],
 ];

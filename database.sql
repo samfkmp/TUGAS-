@@ -69,3 +69,13 @@ INSERT INTO komunitas (nama_komunitas, kategori, deskripsi, visi_misi, struktur_
 -- Hubungkan akun dummy pengurus ke komunitas Himpunan Developer Mahasiswa
 INSERT IGNORE INTO anggota_komunitas (user_id, komunitas_id, jabatan, status)
 SELECT id, 3, 'Ketua', 'approved' FROM users WHERE email = 'pengurus@kampus.ac.id' LIMIT 1;
+
+-- Data dummy kegiatan
+INSERT INTO kegiatan (komunitas_id, judul, deskripsi, tanggal) VALUES
+(1, 'Musyawarah Besar Mahasiswa', 'Forum tahunan evaluasi program kerja dan pemilihan kepengurusan baru BEM.', '2026-12-20'),
+(3, 'Workshop Web Native & Bootstrap 5', 'Belajar bersama membangun aplikasi web dinamis menggunakan PHP Native dan MySQL.', '2026-12-15');
+
+-- Data dummy pengumuman
+INSERT INTO pengumuman (komunitas_id, judul, isi, tanggal_posting) VALUES
+(2, 'Jadwal Audisi Anggota Baru', 'Audisi terbuka untuk seluruh mahasiswa dilaksanakan setiap hari Rabu pukul 16.00 WIB di Ruang Musik.', '2026-12-07 10:00:00'),
+(3, 'Pendaftaran Hackathon Internal', 'Segera daftarkan tim Anda maksimal 3 orang sebelum tanggal 18 Desember 2026.', '2026-12-07 14:30:00');
