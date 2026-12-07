@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS anggota_komunitas (
     user_id INT NOT NULL,
     komunitas_id INT NOT NULL,
     jabatan VARCHAR(80) NOT NULL DEFAULT 'Anggota',
-    status ENUM('pending', 'aktif', 'ditolak') NOT NULL DEFAULT 'pending',
+    status ENUM('pending', 'approved', 'rejected') NOT NULL DEFAULT 'pending',
     CONSTRAINT fk_anggota_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
     CONSTRAINT fk_anggota_komunitas FOREIGN KEY (komunitas_id) REFERENCES komunitas(id) ON DELETE CASCADE,
     UNIQUE KEY uq_user_komunitas (user_id, komunitas_id)
@@ -59,3 +59,13 @@ INSERT INTO users (nama, nim, email, password, role) VALUES
 ('Admin Kampus', '00000001', 'admin@kampus.ac.id', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin'),
 ('Pengurus Komunitas', '20240001', 'pengurus@kampus.ac.id', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'pengurus'),
 ('Mahasiswa Demo', '20240002', 'mahasiswa@kampus.ac.id', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'mahasiswa');
+
+-- Data dummy komunitas
+INSERT INTO komunitas (nama_komunitas, kategori, deskripsi, visi_misi, struktur_pengurus) VALUES
+('BEM Fakultas Ilmu Komputer', 'ORMAWA', 'Badan Eksekutif Mahasiswa yang mewadahi aspirasi dan pengembangan mahasiswa tingkat fakultas.', 'Visi: Menjadi organisasi mahasiswa yang inovatif dan aspiratif. Misi: Mengembangkan potensi akademik, kepemimpinan, dan pengabdian masyarakat.', "Ketua: Budi Santoso\nWakil Ketua: Siti Aminah\nSekretaris: Rina Putri\nBendahara: Andi Wijaya"),
+('UKM Paduan Suara Mahasiswa', 'UKM', 'Unit Kegiatan Mahasiswa di bidang seni vokal dan paduan suara untuk tampil di acara kampus maupun kompetisi.', 'Visi: Menjadi paduan suara mahasiswa yang berprestasi di tingkat nasional. Misi: Melatih teknik vokal, membangun kekompakan, dan berpartisipasi aktif dalam festival.', "Ketua: Dewi Lestari\nPelatih: Antonius\nSekretaris: Maya Sari"),
+('Himpunan Developer Mahasiswa', 'Networking', 'Komunitas networking dan belajar bersama seputar pengembangan perangkat lunak, UI/UX, dan teknologi terbaru.', 'Visi: Membangun ekosistem talenta digital kampus yang kolaboratif. Misi: Mengadakan sharing session, hackathon internal, dan koneksi industri.', "Koordinator: Pengurus Komunitas\nDivisi Web: Dimas Pratama\nDivisi Mobile: Nadia Kusuma");
+
+-- Hubungkan akun dummy pengurus ke komunitas Himpunan Developer Mahasiswa
+INSERT IGNORE INTO anggota_komunitas (user_id, komunitas_id, jabatan, status)
+SELECT id, 3, 'Ketua', 'approved' FROM users WHERE email = 'pengurus@kampus.ac.id' LIMIT 1;
