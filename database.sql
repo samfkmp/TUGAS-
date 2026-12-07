@@ -1,9 +1,10 @@
 -- Database: db_komunitas
-CREATE DATABASE IF NOT EXISTS db_komunitas CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+DROP DATABASE IF EXISTS db_komunitas;
+CREATE DATABASE db_komunitas CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE db_komunitas;
 
 -- 1. Tabel users
-CREATE TABLE IF NOT EXISTS users (
+CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nama VARCHAR(100) NOT NULL,
     nim VARCHAR(30) NOT NULL UNIQUE,
@@ -13,7 +14,7 @@ CREATE TABLE IF NOT EXISTS users (
 ) ENGINE=InnoDB;
 
 -- 2. Tabel komunitas
-CREATE TABLE IF NOT EXISTS komunitas (
+CREATE TABLE komunitas (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nama_komunitas VARCHAR(120) NOT NULL,
     kategori ENUM('ORMAWA', 'UKM', 'Networking') NOT NULL,
@@ -23,7 +24,7 @@ CREATE TABLE IF NOT EXISTS komunitas (
 ) ENGINE=InnoDB;
 
 -- 3. Tabel anggota_komunitas
-CREATE TABLE IF NOT EXISTS anggota_komunitas (
+CREATE TABLE anggota_komunitas (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
     komunitas_id INT NOT NULL,
@@ -35,7 +36,7 @@ CREATE TABLE IF NOT EXISTS anggota_komunitas (
 ) ENGINE=InnoDB;
 
 -- 4. Tabel kegiatan
-CREATE TABLE IF NOT EXISTS kegiatan (
+CREATE TABLE kegiatan (
     id INT AUTO_INCREMENT PRIMARY KEY,
     komunitas_id INT NOT NULL,
     judul VARCHAR(150) NOT NULL,
@@ -45,7 +46,7 @@ CREATE TABLE IF NOT EXISTS kegiatan (
 ) ENGINE=InnoDB;
 
 -- 5. Tabel pengumuman
-CREATE TABLE IF NOT EXISTS pengumuman (
+CREATE TABLE pengumuman (
     id INT AUTO_INCREMENT PRIMARY KEY,
     komunitas_id INT NOT NULL,
     judul VARCHAR(150) NOT NULL,
@@ -56,26 +57,59 @@ CREATE TABLE IF NOT EXISTS pengumuman (
 
 -- Akun dummy untuk masing-masing role (password semua akun: password)
 INSERT INTO users (nama, nim, email, password, role) VALUES
-('Admin Kampus', '00000001', 'admin@kampus.ac.id', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin'),
-('Pengurus Komunitas', '20240001', 'pengurus@kampus.ac.id', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'pengurus'),
-('Mahasiswa Demo', '20240002', 'mahasiswa@kampus.ac.id', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'mahasiswa');
+('Admin Kampus UEU', '00000001', 'admin@kampus.ac.id', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin'),
+('Pengurus Komunitas UEU', '20240001', 'pengurus@kampus.ac.id', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'pengurus'),
+('Mahasiswa Demo UEU', '20240002', 'mahasiswa@kampus.ac.id', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'mahasiswa');
 
--- Data dummy komunitas
+-- Data dummy komunitas resmi Universitas Esa Unggul
 INSERT INTO komunitas (nama_komunitas, kategori, deskripsi, visi_misi, struktur_pengurus) VALUES
-('BEM Fakultas Ilmu Komputer', 'ORMAWA', 'Badan Eksekutif Mahasiswa yang mewadahi aspirasi dan pengembangan mahasiswa tingkat fakultas.', 'Visi: Menjadi organisasi mahasiswa yang inovatif dan aspiratif. Misi: Mengembangkan potensi akademik, kepemimpinan, dan pengabdian masyarakat.', "Ketua: Budi Santoso\nWakil Ketua: Siti Aminah\nSekretaris: Rina Putri\nBendahara: Andi Wijaya"),
-('UKM Paduan Suara Mahasiswa', 'UKM', 'Unit Kegiatan Mahasiswa di bidang seni vokal dan paduan suara untuk tampil di acara kampus maupun kompetisi.', 'Visi: Menjadi paduan suara mahasiswa yang berprestasi di tingkat nasional. Misi: Melatih teknik vokal, membangun kekompakan, dan berpartisipasi aktif dalam festival.', "Ketua: Dewi Lestari\nPelatih: Antonius\nSekretaris: Maya Sari"),
-('Himpunan Developer Mahasiswa', 'Networking', 'Komunitas networking dan belajar bersama seputar pengembangan perangkat lunak, UI/UX, dan teknologi terbaru.', 'Visi: Membangun ekosistem talenta digital kampus yang kolaboratif. Misi: Mengadakan sharing session, hackathon internal, dan koneksi industri.', "Koordinator: Pengurus Komunitas\nDivisi Web: Dimas Pratama\nDivisi Mobile: Nadia Kusuma");
+(
+    'BEM Universitas Esa Unggul',
+    'ORMAWA',
+    'Badan Eksekutif Mahasiswa tingkat universitas yang berperan sebagai lembaga eksekutif dalam mewadahi aspirasi, advokasi, dan pengembangan potensi mahasiswa Universitas Esa Unggul.',
+    'Visi: Mewujudkan BEM UEU yang progresif, aspiratif, dan berdampak nyata.\nMisi: Mengawal aspirasi mahasiswa UEU, mendorong pengabdian masyarakat, serta memfasilitasi pengembangan kepemimpinan.',
+    "Presiden Mahasiswa: Ahmad Fauzan\nWakil Presiden Mahasiswa: Nadya Putri\nSekretaris Jenderal: Raka Pratama\nKementerian Advokasi & Aksi: Sinta Dewi\nKementerian PSDM: Dimas Saputra"
+),
+(
+    'HIMATIKA Universitas Esa Unggul',
+    'ORMAWA',
+    'Himpunan Mahasiswa Teknik Informatika Fakultas Ilmu Komputer Universitas Esa Unggul yang berfokus pada pengembangan keprofesian IT, riset, dan solidaritas mahasiswa Teknik Informatika.',
+    'Visi: Menjadi himpunan mahasiswa Teknik Informatika yang unggul dalam riset dan inovasi teknologi.\nMisi: Menyelenggarakan pelatihan pemrograman, riset kolaboratif, dan pengabdian berbasis teknologi informasi.',
+    "Ketua Himpunan: Bagas Ramadhan\nWakil Ketua: Clarissa Wijaya\nSekretaris: Fajar Nugroho\nBendahara: Tiara Lestari\nDivisi Riset & Keprofesian: Kevin Halim"
+),
+(
+    'UKM Robotika Esa Unggul',
+    'UKM',
+    'Unit Kegiatan Mahasiswa yang berfokus pada riset dan rekayasa robotika, meliputi robot autonomous, line follower, serta sistem mikrokontroler di Universitas Esa Unggul.',
+    'Visi: Menjadikan UKM Robotika Esa Unggul sebagai pusat inovasi robotika mahasiswa yang berprestasi di ajang Kontes Robot Indonesia (KRI).\nMisi: Melakukan riset mikrokontroler dan sensor, membina tim kompetisi KRI, serta mengadakan pelatihan robotika.',
+    "Ketua: Pengurus Komunitas UEU\nWakil Ketua: Hendra Kusuma\nDivisi Mekanik: Rizky Maulana\nDivisi Elektronik & Mikrokontroler: Aldi Setiawan\nDivisi Pemrograman: Putri Ayuningtyas"
+),
+(
+    'UKM MAPALA Esa Unggul',
+    'UKM',
+    'Mahasiswa Pecinta Alam Universitas Esa Unggul yang bergerak di bidang kepencintaalaman, konservasi lingkungan, penanggulangan bencana, dan ekspedisi alam bebas.',
+    'Visi: Membentuk mahasiswa yang tangguh, peduli kelestarian alam, dan berjiwa sosial tinggi.\nMisi: Melaksanakan pendidikan dasar kepencintaalaman, aksi konservasi lingkungan, serta ekspedisi gunung hutan dan panjat tebing.',
+    "Ketua Umum: Surya Darmawan\nSekretaris: Melati Anggraini\nBendahara: Gilang Permana\nDivisi Gunung Hutan: Andrean Putra\nDivisi Konservasi: Nisa Rahmawati"
+),
+(
+    'GDGoC (Google Developer Groups on Campus) Universitas Esa Unggul',
+    'Networking',
+    'Komunitas developer teknologi Google dan rekayasa perangkat lunak lintas jurusan di Universitas Esa Unggul untuk belajar, berkolaborasi, dan membangun solusi digital bersama.',
+    'Visi: Membangun ekosistem developer mahasiswa UEU yang kolaboratif dan siap menghadapi industri teknologi global.\nMisi: Mengadakan Study Jam, tech talk bersama praktisi, serta proyek kolaboratif menggunakan teknologi Google.',
+    "Lead GDGoC UEU: Michelle Tan\nCo-Lead: Yoga Pratama\nCore Team Web & Cloud: Farhan Hakim\nCore Team Mobile & AI: Aulia Zahra\nCommunity Manager: Bima Sakti"
+);
 
--- Hubungkan akun dummy pengurus ke komunitas Himpunan Developer Mahasiswa
-INSERT IGNORE INTO anggota_komunitas (user_id, komunitas_id, jabatan, status)
+-- Hubungkan akun dummy pengurus ke UKM Robotika Esa Unggul
+INSERT INTO anggota_komunitas (user_id, komunitas_id, jabatan, status)
 SELECT id, 3, 'Ketua', 'approved' FROM users WHERE email = 'pengurus@kampus.ac.id' LIMIT 1;
 
--- Data dummy kegiatan
+-- Data dummy kegiatan (Konteks UEU)
 INSERT INTO kegiatan (komunitas_id, judul, deskripsi, tanggal) VALUES
-(1, 'Musyawarah Besar Mahasiswa', 'Forum tahunan evaluasi program kerja dan pemilihan kepengurusan baru BEM.', '2026-12-20'),
-(3, 'Workshop Web Native & Bootstrap 5', 'Belajar bersama membangun aplikasi web dinamis menggunakan PHP Native dan MySQL.', '2026-12-15');
+(3, 'Workshop Mikrokontroler & Line Follower Robot', 'Pelatihan merakit dan memprogram robot line follower menggunakan mikrokontroler untuk persiapan Kontes Robot Indonesia (KRI).', '2026-12-18'),
+(5, 'Kickstart Tech Journey & Study Jam', 'Sesi pengenalan ekosistem GDGoC Universitas Esa Unggul dan Study Jam pengembangan aplikasi web modern.', '2026-12-15'),
+(1, 'Sosialisasi Program Kreativitas Mahasiswa (PKM) & LKMM', 'Pembekalan penyusunan proposal PKM serta Latihan Keterampilan Manajemen Mahasiswa tingkat Universitas Esa Unggul.', '2026-12-22');
 
--- Data dummy pengumuman
+-- Data dummy pengumuman (Konteks UEU)
 INSERT INTO pengumuman (komunitas_id, judul, isi, tanggal_posting) VALUES
-(2, 'Jadwal Audisi Anggota Baru', 'Audisi terbuka untuk seluruh mahasiswa dilaksanakan setiap hari Rabu pukul 16.00 WIB di Ruang Musik.', '2026-12-07 10:00:00'),
-(3, 'Pendaftaran Hackathon Internal', 'Segera daftarkan tim Anda maksimal 3 orang sebelum tanggal 18 Desember 2026.', '2026-12-07 14:30:00');
+(2, 'Open Recruitment Anggota Baru HIMATIKA UEU', 'Pendaftaran anggota baru HIMATIKA Teknik Informatika Universitas Esa Unggul dibuka hingga 20 Desember 2026. Segera daftar melalui portal ini!', '2026-12-07 09:00:00'),
+(4, 'Pendaftaran Pendidikan Dasar UKM MAPALA Esa Unggul', 'Terbuka untuk seluruh mahasiswa aktif UEU yang berminat mengikuti kegiatan kepencintaalaman dan konservasi alam.', '2026-12-07 13:30:00');
